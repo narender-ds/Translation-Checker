@@ -1,0 +1,83 @@
+// Design tokens. Colour values come from the Tailwind v4 default palette so rendering is unchanged.
+
+// Brand / semantic colours (runtime values live in :root so they stay themeable)
+$primary: var(--primary);
+$primary-soft: var(--primary-soft);
+$border: var(--border);
+$card: var(--card);
+$white: #fff;
+
+// Palette
+$amber-50: oklch(98.7% 0.022 95.277);
+$amber-100: oklch(96.2% 0.059 95.617);
+$amber-200: oklch(92.4% 0.12 95.746);
+$amber-300: oklch(87.9% 0.169 91.605);
+$amber-500: oklch(76.9% 0.188 70.08);
+$amber-600: oklch(66.6% 0.179 58.318);
+$amber-700: oklch(55.5% 0.163 48.998);
+$amber-800: oklch(47.3% 0.137 46.201);
+$blue-50: oklch(97% 0.014 254.604);
+$blue-200: oklch(88.2% 0.059 254.128);
+$blue-500: oklch(62.3% 0.214 259.815);
+$blue-600: oklch(54.6% 0.245 262.881);
+$blue-700: oklch(48.8% 0.243 264.376);
+$emerald-50: oklch(97.9% 0.021 166.113);
+$emerald-200: oklch(90.5% 0.093 164.15);
+$emerald-500: oklch(69.6% 0.17 162.48);
+$emerald-600: oklch(59.6% 0.145 163.225);
+$emerald-700: oklch(50.8% 0.118 165.612);
+$indigo-50: oklch(96.2% 0.018 272.314);
+$indigo-100: oklch(93% 0.034 272.788);
+$indigo-200: oklch(87% 0.065 274.039);
+$indigo-300: oklch(78.5% 0.115 274.713);
+$indigo-500: oklch(58.5% 0.233 277.117);
+$indigo-600: oklch(51.1% 0.262 276.966);
+$indigo-700: oklch(45.7% 0.24 277.023);
+$indigo-800: oklch(39.8% 0.195 277.366);
+$pink-50: oklch(97.1% 0.014 343.198);
+$pink-200: oklch(89.9% 0.061 343.231);
+$pink-500: oklch(65.6% 0.241 354.308);
+$pink-600: oklch(59.2% 0.249 0.584);
+$pink-700: oklch(52.5% 0.223 3.958);
+$pink-800: oklch(45.9% 0.187 3.815);
+$red-50: oklch(97.1% 0.013 17.38);
+$red-200: oklch(88.5% 0.062 18.334);
+$red-500: oklch(63.7% 0.237 25.331);
+$red-600: oklch(57.7% 0.245 27.325);
+$red-700: oklch(50.5% 0.213 27.518);
+$slate-50: oklch(98.4% 0.003 247.858);
+$slate-100: oklch(96.8% 0.007 247.896);
+$slate-200: oklch(92.9% 0.013 255.508);
+$slate-300: oklch(86.9% 0.022 252.894);
+$slate-400: oklch(70.4% 0.04 256.788);
+$slate-500: oklch(55.4% 0.046 257.417);
+$slate-600: oklch(44.6% 0.043 257.281);
+$slate-700: oklch(37.2% 0.044 257.287);
+$slate-800: oklch(27.9% 0.041 260.031);
+$slate-900: oklch(20.8% 0.042 265.755);
+
+// Typography
+$font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$text-xs: 0.75rem;
+$leading-xs: var(--leading-xs);
+$text-sm: 0.875rem;
+$leading-sm: var(--leading-sm);
+$text-base: 1rem;
+$leading-base: var(--leading-base);
+$text-xl: 1.25rem;
+$leading-xl: var(--leading-xl);
+$text-2xl: 1.5rem;
+$leading-2xl: var(--leading-2xl);
+
+// Radii & elevation
+$radius-md: 0.375rem;
+$radius-lg: 0.5rem;
+$radius-xl: 0.75rem;
+$shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+$shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+// Motion
+$ease: cubic-bezier(0.4, 0, 0.2, 1);
+$transition-colors: color 150ms $ease, background-color 150ms $ease, border-color 150ms $ease, outline-color 150ms $ease, text-decoration-color 150ms $ease, fill 150ms $ease, stroke 150ms $ease;
+$transition-all-default: color 150ms $ease, background-color 150ms $ease, border-color 150ms $ease, outline-color 150ms $ease, text-decoration-color 150ms $ease, fill 150ms $ease, stroke 150ms $ease, opacity 150ms $ease, box-shadow 150ms $ease, transform 150ms $ease, translate 150ms $ease, scale 150ms $ease, rotate 150ms $ease, filter 150ms $ease, backdrop-filter 150ms $ease;

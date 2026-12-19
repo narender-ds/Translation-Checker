@@ -40,14 +40,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastCtx.Provider value={push}>
       {children}
-      <div className="pointer-events-none fixed bottom-4 right-4 z-[100] flex w-[360px] max-w-[calc(100vw-2rem)] flex-col gap-2" role="status" aria-live="polite">
+      <div className="toast-stack" role="status" aria-live="polite">
         {items.map((t) => (
-          <div key={t.id} className={`pointer-events-auto animate-in rounded-lg border bg-white p-3 shadow-[var(--shadow-pop)] ${t.variant === "error" ? "border-red-200" : t.variant === "success" ? "border-emerald-200" : "border-border"}`}>
-            <div className="flex items-start gap-2.5">
-              <span className={`mt-1 h-2 w-2 shrink-0 rounded-full ${t.variant === "error" ? "bg-red-500" : t.variant === "success" ? "bg-emerald-500" : "bg-indigo-500"}`} />
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium text-slate-900">{t.title}</p>
-                {t.description && <p className="mt-0.5 break-words text-xs text-slate-600">{t.description}</p>}
+          <div key={t.id} className={`toast anim-fade-in ${t.variant === "error" ? "toast--error" : t.variant === "success" ? "toast--success" : "toast--info"}`}>
+            <div className="toast__row">
+              <span className={`toast__dot ${t.variant === "error" ? "toast__dot--error" : t.variant === "success" ? "toast__dot--success" : "toast__dot--info"}`} />
+              <div className="toast__content">
+                <p className="toast__title">{t.title}</p>
+                {t.description && <p className="toast__description">{t.description}</p>}
               </div>
             </div>
           </div>

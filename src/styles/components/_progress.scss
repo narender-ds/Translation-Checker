@@ -1,0 +1,32 @@
+@use "../abstracts" as *;
+
+.progress {
+  height: 0.5rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: $slate-100;
+
+  &__bar {
+    height: 100%;
+    border-radius: 9999px;
+    transition: all $ease 150ms;
+    transition-duration: 500ms;
+
+    &--primary {
+      background-color: $primary;
+    }
+
+    &--green {
+      background-color: $emerald-500;
+    }
+
+    &--amber {
+      background-color: $amber-500;
+    }
+
+    &--red {
+      background-color: $red-500;
+    }
+  }
+}

@@ -1,0 +1,40 @@
+// Global stylesheet entry. Order matters: base → components → layout → pages (later layers override earlier ones).
+
+@use "base/reset";
+@use "base/root";
+@use "base/animations";
+@use "base/helpers";
+
+@use "components/button";
+@use "components/form";
+@use "components/badge";
+@use "components/card";
+@use "components/progress";
+@use "components/skeleton";
+@use "components/empty-state";
+@use "components/overlay";
+@use "components/tabs";
+@use "components/data-table";
+@use "components/page-header";
+@use "components/stat-card";
+@use "components/feedback";
+@use "components/url-text";
+@use "components/page-table";
+@use "components/result-sheet";
+@use "components/visual-group";
+@use "components/website-form";
+
+@use "layout/app-shell";
+
+@use "pages/audit-detail";
+@use "pages/audits";
+@use "pages/block-analysis";
+@use "pages/compare";
+@use "pages/dashboard";
+@use "pages/new-audit";
+@use "pages/pages";
+@use "pages/reports";
+@use "pages/settings";
+@use "pages/visual-page";
+@use "pages/website-detail";
+@use "pages/websites";

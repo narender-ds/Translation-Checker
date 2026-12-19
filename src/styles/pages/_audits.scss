@@ -1,0 +1,44 @@
+@use "../abstracts" as *;
+
+.audits {
+  &__picker {
+    display: flex;
+    flex-direction: column;
+    font-size: $text-sm;
+    line-height: $leading-sm;
+    color: $slate-600;
+    margin-bottom: 1rem;
+    gap: 0.5rem;
+    @include media-up(sm) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  &__picker-select {
+    width: 100%;
+    @include media-up(sm) {
+      width: 18rem;
+    }
+  }
+
+  &__id {
+    font-weight: 500;
+    color: $slate-900;
+  }
+
+  &__history-note {
+    border-color: $border;
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    color: $slate-500;
+    border-top-width: 1px;
+  }
+
+  &__link {
+    color: $indigo-600;
+    &:hover {
+      text-decoration-line: underline;
+    }
+  }
+}

@@ -22,11 +22,11 @@ export default function AuditsPage() {
   return (
     <>
       <PageHeader title="Translation Audits" description="Page-wise and language-wise translation status from each audit. Select a row to compare the page across languages."
-        actions={<><Tabs value={tab} onChange={setTab} tabs={[{ value: "results", label: "Results" }, { value: "history", label: "History", count: jobs?.length }]} /><Link href="/audits/new"><Button><Play className="h-4 w-4" />New audit</Button></Link></>} />
+        actions={<><Tabs value={tab} onChange={setTab} tabs={[{ value: "results", label: "Results" }, { value: "history", label: "History", count: jobs?.length }]} /><Link href="/audits/new"><Button><Play className="icon" />New audit</Button></Link></>} />
       {!current ? null : tab === "results" ? (
         <>
           {done.length > 1 && (
-            <div className="mb-4 flex items-center gap-2 text-sm text-slate-600">Showing audit <Select value={jobId ?? ""} onChange={(e) => setJobId(e.target.value ? Number(e.target.value) : null)} className="w-72" aria-label="Audit"><option value="">Latest (#{done[0].id})</option>{done.map((j) => <option key={j.id} value={j.id}>#{j.id} · {fmtDate(j.finished_at)} · {j.summary?.completion ?? "?"}%</option>)}</Select></div>
+            <div className="audits__picker">Showing audit <Select value={jobId ?? ""} onChange={(e) => setJobId(e.target.value ? Number(e.target.value) : null)} className="audits__picker-select" aria-label="Audit"><option value="">Latest (#{done[0].id})</option>{done.map((j) => <option key={j.id} value={j.id}>#{j.id} · {fmtDate(j.finished_at)} · {j.summary?.completion ?? "?"}%</option>)}</Select></div>
           )}
           <PageTable key={`${current.id}-${jobId}`} website={current} variant="audit" jobId={jobId} />
         </>
@@ -35,7 +35,7 @@ export default function AuditsPage() {
           <DataTable rows={jobs} loading={isLoading} rowKey={(j) => j.id} onRowClick={(j) => router.push(`/audits/${j.id}`)}
             empty={<EmptyState title="No audits yet" description="Start your first audit to see results here." action={<Link href="/audits/new"><Button>Start audit</Button></Link>} />}
             columns={[
-              { key: "id", header: "Audit", cell: (j) => <span className="font-medium text-slate-900">#{j.id}</span> },
+              { key: "id", header: "Audit", cell: (j) => <span className="audits__id">#{j.id}</span> },
               { key: "m", header: "Mode", cell: (j) => j.mode },
               { key: "s", header: "Status", cell: (j) => <Badge tone={j.status === "completed" ? "green" : j.status === "running" || j.status === "queued" ? "indigo" : j.status === "failed" ? "red" : "amber"}>{j.status}</Badge> },
               { key: "d", header: "Started", cell: (j) => fmtDate(j.started_at || j.created_at) },
@@ -44,7 +44,7 @@ export default function AuditsPage() {
               { key: "b", header: "Blocks", cell: (j) => j.blocks },
               { key: "c", header: "Completion", cell: (j) => (j.summary?.completion !== undefined ? <strong>{j.summary.completion}%</strong> : "—") },
             ]} />
-          <CardBody className="border-t border-border text-xs text-slate-500">Compare two audits to see which issues were fixed or introduced under <Link href="/reports" className="text-indigo-600 hover:underline">Reports</Link>.</CardBody>
+          <CardBody className="audits__history-note">Compare two audits to see which issues were fixed or introduced under <Link href="/reports" className="audits__link">Reports</Link>.</CardBody>
         </Card>
       )}
     </>

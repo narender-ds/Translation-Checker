@@ -1,0 +1,32 @@
+@use "../abstracts" as *;
+
+.shrinkable {
+  min-width: 0;
+}
+
+.icon {
+  height: 1rem;
+  width: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.icon-sm {
+  height: 0.875rem;
+  width: 0.875rem;
+}
+
+/// Width helper driven by data (progress bars, confidence meters, stacked count bars): `width-pct-37` = 37%.
+@for $i from 0 through 100 {
+  .width-pct-#{$i} { width: $i * 1%; }
+}

@@ -1,0 +1,59 @@
+@use "../abstracts" as *;
+
+:root {
+  --background: #f6f7fb;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --border: #e4e7ee;
+  --primary: #4f46e5;
+  --primary-soft: #eef2ff;
+  // Line-heights stay in custom properties so the browser evaluates the ratios exactly (minifiers round inline calc()).
+  --leading-xs: calc(1 / 0.75);
+  --leading-sm: calc(1.25 / 0.875);
+  --leading-base: calc(1.5 / 1);
+  --leading-xl: calc(1.75 / 1.25);
+  --leading-2xl: calc(2 / 1.5);
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --shadow-pop: 0 12px 32px -8px rgba(16, 24, 40, 0.18), 0 2px 6px rgba(16, 24, 40, 0.06);
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: $font-sans;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+// 16px form controls on phones stop iOS Safari zooming into a focused field.
+@include media-down(sm) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media (pointer: coarse) {
+  [role="tab"],
+  select {
+    min-height: 36px;
+  }
+}

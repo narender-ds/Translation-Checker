@@ -1,0 +1,18 @@
+@use "sass:map";
+
+// Breakpoints (match the former Tailwind scale)
+$breakpoints: (sm: 40rem, md: 48rem, lg: 64rem, xl: 80rem);
+
+/// Styles from the given breakpoint (name or any length) and up.
+@mixin media-up($bp) {
+  $width: $bp;
+  @if map.has-key($breakpoints, $bp) { $width: map.get($breakpoints, $bp); }
+  @media (min-width: $width) { @content; }
+}
+
+/// Styles below the given breakpoint.
+@mixin media-down($bp) {
+  $width: $bp;
+  @if map.has-key($breakpoints, $bp) { $width: map.get($breakpoints, $bp); }
+  @media (max-width: calc(#{$width} - 0.0625rem)) { @content; }
+}

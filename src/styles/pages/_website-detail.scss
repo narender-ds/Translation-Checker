@@ -1,0 +1,135 @@
+@use "../abstracts" as *;
+
+.website-detail {
+  &__skeleton {
+    height: 16rem;
+    width: 100%;
+    border-radius: $radius-xl;
+  }
+
+  &__url {
+    &:hover {
+      color: $indigo-600;
+    }
+  }
+
+  &__layout {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    display: grid;
+    gap: 1.5rem;
+    @include media-up(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__languages-card {
+    @include media-up(lg) {
+      grid-column: span 2 / span 2;
+    }
+  }
+
+  &__language {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__value {
+    font-weight: 500;
+    color: $slate-900;
+  }
+
+  &__mono {
+    font-family: $font-mono;
+    font-size: $text-xs;
+    line-height: $leading-xs;
+  }
+
+  &__number {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__settings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: $text-sm;
+    line-height: $leading-sm;
+    padding: 1rem;
+    gap: 0.75rem 1rem;
+    @include media-up(sm) {
+      padding: 1.25rem;
+    }
+  }
+
+  &__label {
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    color: $slate-500;
+  }
+
+  &__setting--wide {
+    grid-column: span 2 / span 2;
+  }
+
+  &__patterns {
+    word-break: break-all;
+    font-family: $font-mono;
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    color: $slate-700;
+  }
+
+  &__section {
+    margin-top: 1.5rem;
+  }
+
+  &__error {
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    color: $red-600;
+  }
+
+  &__url-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    @include media-up(sm) {
+      flex-direction: row;
+    }
+  }
+
+  &__url-search {
+    width: 100%;
+    @include media-up(sm) {
+      width: 13rem;
+    }
+  }
+
+  &__language-select {
+    width: 100%;
+    @include media-up(sm) {
+      width: 9rem;
+    }
+  }
+
+  &__page-title {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    max-width: 20rem;
+    font-size: $text-xs;
+    line-height: $leading-xs;
+  }
+
+  &__job-id {
+    font-weight: 500;
+  }
+
+  &__footnote {
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    color: $slate-500;
+    margin-top: 0.75rem;
+  }
+}

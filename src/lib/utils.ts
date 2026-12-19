@@ -1,7 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
 
-export const cn = (...i: ClassValue[]) => twMerge(clsx(i));
+export const cn = (...i: ClassValue[]) => clsx(i);
 
 export function fmtDate(s: string | null | undefined, withTime = true): string {
   if (!s) return "—";

@@ -1,0 +1,547 @@
+@use "../abstracts" as *;
+
+.compare {
+  &__cell {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+    border-radius: $radius-md;
+    text-align: left;
+    transition: $transition-all-default;
+    padding: 0.5rem;
+    box-shadow: 0 0 0 1px var(--ring-color, currentColor);
+    &:hover {
+      --ring-color: $indigo-300;
+    }
+
+    &--red {
+      background-color: $red-50;
+      --ring-color: $red-200;
+    }
+
+    &--pink {
+      background-color: $pink-50;
+      --ring-color: $pink-200;
+    }
+
+    &--amber {
+      background-color: $amber-50;
+      --ring-color: $amber-200;
+    }
+
+    &--blue {
+      background-color: $blue-50;
+      --ring-color: $blue-200;
+    }
+
+    &--ok {
+      background-color: $white;
+      --ring-color: transparent;
+    }
+
+    &--na {
+      background-color: $slate-50;
+      --ring-color: transparent;
+    }
+
+    &--default {
+      --ring-color: transparent;
+    }
+  }
+
+  &__missing {
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    font-style: italic;
+    color: $pink-600;
+  }
+
+  &__thumb-broken {
+    display: inline-flex;
+    align-items: center;
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    color: $slate-400;
+    gap: 0.25rem;
+  }
+
+  &__thumb {
+    height: 4rem;
+    max-width: 100%;
+    border-radius: 0.25rem;
+    border-color: $border;
+    background-color: $white;
+    object-fit: contain;
+    border-width: 1px;
+  }
+
+  &__skeleton {
+    height: 24rem;
+    width: 100%;
+    border-radius: $radius-xl;
+  }
+
+  &__cell-text {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    font-size: 13px;
+    color: $slate-800;
+  }
+
+  &__missing-text {
+    font-style: italic;
+    color: $pink-600;
+  }
+
+  &__cell-status {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: 0.25rem;
+    gap: 0.25rem;
+  }
+
+  &__cell-status-dot {
+    height: 0.375rem;
+    width: 0.375rem;
+    border-radius: 9999px;
+  }
+
+  &__page-select {
+    width: 11rem;
+    @include media-up(sm) {
+      width: 20rem;
+    }
+  }
+
+  &__scroll {
+    position: relative;
+    overflow-x: auto;
+  }
+
+  &__languages {
+    display: grid;
+    & > :not(:last-child) {
+      border-right-width: 1px;
+      border-color: $border;
+    }
+  }
+
+  &__language {
+    min-width: 0;
+    padding: 1rem;
+  }
+
+  &__language-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    gap: 0.5rem;
+  }
+
+  &__language-name {
+    font-size: $text-sm;
+    line-height: $leading-sm;
+    font-weight: 600;
+    color: $slate-900;
+  }
+
+  &__block-title {
+    font-size: $text-sm;
+    line-height: $leading-sm;
+    font-weight: 600;
+    color: $slate-900;
+  }
+
+  &__label {
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    color: $slate-500;
+    margin-top: 0.5rem;
+  }
+
+  &__page-title {
+    font-size: $text-sm;
+    line-height: $leading-sm;
+    color: $slate-900;
+  }
+
+  &__meta-description {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    color: $slate-700;
+  }
+
+  &__empty-text {
+    color: $pink-600;
+  }
+
+  &__headings {
+    position: relative;
+    max-height: 6rem;
+    overflow-y: auto;
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    color: $slate-700;
+  }
+
+  &__heading {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__heading-level {
+    color: $slate-400;
+  }
+
+  &__page-missing {
+    border-radius: $radius-md;
+    background-color: $pink-50;
+    font-size: $text-sm;
+    line-height: $leading-sm;
+    color: $pink-800;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  &__page-status {
+    margin-top: 0.5rem;
+  }
+
+  &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.25rem;
+    gap: 0.75rem;
+  }
+
+  &__tabs {
+    position: relative;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  &__filter {
+    cursor: pointer;
+    border-radius: 9999px;
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    font-weight: 500;
+    padding: 0.25rem 0.75rem;
+    border-width: 1px;
+
+    &--active {
+      border-color: $indigo-300;
+      background-color: $indigo-50;
+      color: $indigo-800;
+    }
+
+    &--idle {
+      border-color: $border;
+      background-color: $white;
+      color: $slate-600;
+      &:hover {
+        background-color: $slate-50;
+      }
+    }
+  }
+
+  &__empty-card {
+    margin-top: 1rem;
+  }
+
+  &__blocks {
+    margin-top: 1rem;
+    & > :not(:last-child) {
+      margin-bottom: 1rem;
+    }
+  }
+
+  &__block {
+    overflow: hidden;
+  }
+
+  &__block-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    border-color: $border;
+    background-color: color-mix(in oklab, $slate-50 70%, transparent);
+    padding: 0.625rem 1rem;
+    gap: 0.5rem;
+    border-bottom-width: 1px;
+  }
+
+  &__block-heading {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__block-index {
+    display: flex;
+    height: 1.5rem;
+    width: 1.5rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.25rem;
+    background-color: $white;
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    font-weight: 600;
+    color: $slate-500;
+    box-shadow: 0 0 0 1px $border;
+  }
+
+  &__block-lang {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  &__structure-note {
+    border-color: $amber-100;
+    background-color: color-mix(in oklab, $amber-50 60%, transparent);
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    color: $amber-800;
+    padding: 0.375rem 1rem;
+    border-bottom-width: 1px;
+  }
+
+  &__row {
+    display: grid;
+    border-color: color-mix(in oklab, $border 60%, transparent);
+    gap: 1px;
+    border-bottom-width: 1px;
+    &:last-child {
+      border-width: 0;
+    }
+  }
+
+  &__reference-cell {
+    min-width: 0;
+    padding: 0.5rem;
+  }
+
+  &__element-name {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    color: $slate-400;
+    margin-bottom: 0.125rem;
+  }
+
+  &__reference-text {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    font-size: 13px;
+    color: $slate-900;
+  }
+
+  &__target-cell {
+    min-width: 0;
+    padding: 0.375rem;
+  }
+
+  &__block-missing {
+    font-size: $text-sm;
+    line-height: $leading-sm;
+    color: $pink-700;
+    padding: 1rem;
+  }
+
+  &__extras-title {
+    font-size: $text-sm;
+    line-height: $leading-sm;
+    font-weight: 600;
+    color: $slate-900;
+    margin-bottom: 0.5rem;
+  }
+
+  &__extras-list {
+    font-size: $text-sm;
+    line-height: $leading-sm;
+    color: $slate-600;
+    & > :not(:last-child) {
+      margin-bottom: 0.25rem;
+    }
+  }
+
+  &__detail {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    display: grid;
+    margin-top: 1rem;
+    gap: 1rem;
+    @include media-up(lg) {
+      grid-template-columns: 260px 1fr;
+    }
+  }
+
+  &__sidebar {
+    height: fit-content;
+    overflow: hidden;
+  }
+
+  &__block-list {
+    position: relative;
+    max-height: 70vh;
+    overflow-y: auto;
+    & > :not(:last-child) {
+      border-bottom-width: 1px;
+      border-color: $border;
+    }
+  }
+
+  &__block-item {
+    width: 100%;
+    cursor: pointer;
+    text-align: left;
+    padding: 0.625rem 0.75rem;
+    &:hover {
+      background-color: $slate-50;
+    }
+
+    &--active {
+      background-color: $primary-soft;
+    }
+  }
+
+  &__block-item-name {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    font-size: $text-sm;
+    line-height: $leading-sm;
+    font-weight: 500;
+    color: $slate-900;
+  }
+
+  &__block-item-status {
+    display: flex;
+    margin-top: 0.25rem;
+    gap: 0.25rem;
+  }
+
+  &__block-item-pill {
+    height: 0.5rem;
+    width: 1.5rem;
+    border-radius: 9999px;
+  }
+
+  &__detail-header {
+    border-color: $border;
+    padding: 0.75rem 1.25rem;
+    border-bottom-width: 1px;
+  }
+
+  &__detail-title {
+    font-weight: 600;
+    color: $slate-900;
+  }
+
+  &__detail-meta {
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    color: $slate-500;
+  }
+
+  &__detail-table {
+    width: 100%;
+    min-width: 640px;
+    font-size: $text-sm;
+    line-height: $leading-sm;
+  }
+
+  &__detail-head-row {
+    border-color: $border;
+    background-color: $slate-50;
+    text-align: left;
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    color: $slate-500;
+    border-bottom-width: 1px;
+  }
+
+  &__detail-cell {
+    padding: 0.5rem 1rem;
+  }
+
+  &__detail-row {
+    border-color: color-mix(in oklab, $border 60%, transparent);
+    vertical-align: top;
+    border-bottom-width: 1px;
+  }
+
+  &__detail-element {
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    font-weight: 500;
+    color: $slate-500;
+    padding: 0.5rem 1rem;
+  }
+
+  &__detail-button {
+    cursor: pointer;
+    text-align: left;
+  }
+
+  &__detail-status {
+    margin-bottom: 0.25rem;
+  }
+
+  &__detail-text {
+    font-size: 13px;
+  }
+
+  &__visual-actions {
+    display: flex;
+    @include media-up(sm) {
+      justify-content: flex-end;
+    }
+  }
+
+  &__capture {
+    @include media-down(sm) {
+      width: 100%;
+    }
+  }
+
+  @for $n from 1 through 8 {
+    &__languages--cols-#{$n} {
+      grid-template-columns: repeat(#{$n}, minmax(0, 1fr));
+      min-width: #{$n * 220}px;
+    }
+
+    &__row--cols-#{$n} {
+      grid-template-columns: repeat(#{$n}, minmax(0, 1fr));
+      min-width: #{$n * 200}px;
+    }
+  }
+
+  @for $level from 1 through 6 {
+    &__heading--level-#{$level} { padding-left: #{($level - 1) * 8}px; }
+  }
+}

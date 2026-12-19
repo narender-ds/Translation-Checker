@@ -1,0 +1,9 @@
+@use "../abstracts" as *;
+
+.pages-page {
+  &__empty {
+    font-size: $text-sm;
+    line-height: $leading-sm;
+    color: $slate-500;
+  }
+}

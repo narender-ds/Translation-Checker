@@ -1,0 +1,42 @@
+@use "../abstracts" as *;
+
+.tabs {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: $radius-lg;
+  background-color: $slate-100;
+  padding: 0.25rem;
+
+  &__tab {
+    cursor: pointer;
+    white-space: nowrap;
+    border-radius: $radius-md;
+    font-size: $text-sm;
+    line-height: $leading-sm;
+    font-weight: 500;
+    transition: $transition-colors;
+    padding: 0.375rem 0.75rem;
+
+    &--active {
+      background-color: $white;
+      color: $slate-900;
+      box-shadow: $shadow-sm;
+    }
+
+    &--idle {
+      color: $slate-600;
+      &:hover {
+        color: $slate-900;
+      }
+    }
+  }
+
+  &__count {
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    color: $slate-400;
+    margin-left: 0.375rem;
+  }
+}

@@ -1,0 +1,128 @@
+@use "../abstracts" as *;
+
+.data-table {
+  width: 100%;
+  min-width: max-content;
+  border-collapse: collapse;
+  font-size: $text-sm;
+  line-height: $leading-sm;
+
+  &__scroll {
+    position: relative;
+    overflow-x: auto;
+  }
+
+  &__head-row {
+    border-color: $border;
+    background-color: color-mix(in oklab, $slate-50 80%, transparent);
+    text-align: left;
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    color: $slate-500;
+    border-bottom-width: 1px;
+  }
+
+  &__th {
+    padding: 0.625rem 1rem;
+  }
+
+  &__sort {
+    display: inline-flex;
+    cursor: pointer;
+    align-items: center;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    gap: 0.25rem;
+    &:hover {
+      color: $slate-900;
+    }
+  }
+
+  &__sort-icon {
+    height: 0.875rem;
+    width: 0.875rem;
+
+    &--idle {
+      height: 0.75rem;
+      width: 0.75rem;
+      opacity: 0.4;
+    }
+  }
+
+  &__row {
+    border-color: color-mix(in oklab, $border 70%, transparent);
+    transition: $transition-colors;
+    border-bottom-width: 1px;
+    &:last-child {
+      border-width: 0;
+    }
+
+    &--skeleton {
+      border-color: color-mix(in oklab, $border 70%, transparent);
+      border-bottom-width: 1px;
+    }
+
+    &--clickable {
+      cursor: pointer;
+      &:hover {
+        background-color: color-mix(in oklab, $indigo-50 40%, transparent);
+      }
+    }
+  }
+
+  &__cell {
+    vertical-align: top;
+    color: $slate-700;
+    padding: 0.625rem 1rem;
+
+    &--skeleton {
+      padding: 0.75rem 1rem;
+    }
+  }
+
+  &__skeleton {
+    height: 1rem;
+    width: 100%;
+    max-width: 160px;
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    border-color: $border;
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    color: $slate-500;
+    padding: 0.75rem;
+    gap: 0.5rem;
+    border-top-width: 1px;
+    @include media-up(sm) {
+      padding-inline: 1rem;
+      gap: 0.75rem;
+    }
+  }
+
+  &__pager {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__page-size {
+    height: 2rem;
+    width: 110px;
+    font-size: $text-xs;
+    line-height: $leading-xs;
+  }
+
+  &__page-indicator {
+    min-width: 3.5rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+}

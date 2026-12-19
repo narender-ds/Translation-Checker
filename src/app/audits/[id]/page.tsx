@@ -26,7 +26,7 @@ export default function AuditDetail({ params }: { params: Promise<{ id: string }
   const toast = useToast();
 
   if (error) return <ErrorNote error={error} />;
-  if (!job) return <Skeleton className="h-64 w-full rounded-xl" />;
+  if (!job) return <Skeleton className="audit-detail__skeleton" />;
   const running = active(job.status);
   const total = Math.max(job.discovered, 1);
   const done = job.crawled + job.failed;
@@ -43,38 +43,38 @@ export default function AuditDetail({ params }: { params: Promise<{ id: string }
     <>
       <PageHeader title={`Audit #${job.id} · ${job.website}`} description={<>Started {fmtDate(job.started_at || job.created_at)} · {duration(job.started_at, job.finished_at)} · mode: {job.mode}</>}
         actions={<>
-          <Badge tone={job.status === "completed" ? "green" : running ? "indigo" : job.status === "failed" ? "red" : "amber"} className="px-3 py-1 text-sm">{running && <Loader2 className="h-3.5 w-3.5 animate-spin" />}{job.status}</Badge>
-          {running && <Button variant="danger" onClick={cancel} loading={busy}><Square className="h-3.5 w-3.5" />Cancel audit</Button>}
+          <Badge tone={job.status === "completed" ? "green" : running ? "indigo" : job.status === "failed" ? "red" : "amber"} className="audit-detail__status">{running && <Loader2 className="audit-detail__status-spinner" />}{job.status}</Badge>
+          {running && <Button variant="danger" onClick={cancel} loading={busy}><Square className="icon-sm" />Cancel audit</Button>}
           {job.status === "completed" && job.mode !== "discover" && <><Link href={`/audits`}><Button variant="secondary">All audits</Button></Link><Link href="/block-analysis"><Button>View results</Button></Link></>}
         </>} />
-      {job.error && <div className="mb-4"><ErrorNote error={job.error} /></div>}
+      {job.error && <div className="audit-detail__error"><ErrorNote error={job.error} /></div>}
 
       <Card>
         <CardBody>
-          <ol className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <ol className="audit-detail__phases">
             {PHASES.filter((p) => job.mode !== "discover" || p[0] === "discovering").filter((p) => p[0] !== "visual" || job.config.visual).filter((p) => job.mode !== "analyze" || p[0] !== "discovering").map(([k, label], i) => {
               const state = job.status === "completed" ? "done" : idx > PHASES.findIndex((p) => p[0] === k) ? "done" : job.phase === k ? (running ? "active" : "stopped") : "todo";
               return (
-                <li key={k} className="flex items-center gap-2 text-sm">
-                  {state === "done" ? <CheckCircle2 className="h-4 w-4 text-emerald-500" /> : state === "active" ? <Loader2 className="h-4 w-4 animate-spin text-indigo-600" /> : state === "stopped" ? <XCircle className="h-4 w-4 text-amber-500" /> : <CircleDashed className="h-4 w-4 text-slate-300" />}
-                  <span className={state === "todo" ? "text-slate-400" : "font-medium text-slate-900"}>{label}</span>{i < 4 && <span className="hidden text-slate-300 sm:inline">›</span>}
+                <li key={k} className="audit-detail__phase">
+                  {state === "done" ? <CheckCircle2 className="audit-detail__phase-icon--done" /> : state === "active" ? <Loader2 className="audit-detail__phase-icon--active" /> : state === "stopped" ? <XCircle className="audit-detail__phase-icon--stopped" /> : <CircleDashed className="audit-detail__phase-icon--todo" />}
+                  <span className={state === "todo" ? "audit-detail__muted" : "audit-detail__phase-label--active"}>{label}</span>{i < 4 && <span className="audit-detail__phase-separator">›</span>}
                 </li>
               );
             })}
           </ol>
-          <div className="mt-5">
-            <div className="mb-1.5 flex justify-between text-xs text-slate-500"><span>{job.phase === "crawling" || job.phase === "discovering" ? `${done} of ${job.discovered} pages` : job.phase}</span><span className="tabular-nums">{Math.round(pct)}%</span></div>
+          <div className="audit-detail__progress">
+            <div className="audit-detail__progress-meta"><span>{job.phase === "crawling" || job.phase === "discovering" ? `${done} of ${job.discovered} pages` : job.phase}</span><span className="audit-detail__progress-value">{Math.round(pct)}%</span></div>
             <Progress value={pct} />
           </div>
           {running && (
-            <p className="mt-4 flex items-center gap-2 text-sm text-slate-600">
-              <span className="text-slate-400">Current:</span>{job.current_lang && <LangChip lang={job.current_lang} />}<UrlText url={job.current_url} className="min-w-0 truncate" />{!job.current_url && <span className="text-slate-400">starting…</span>}
+            <p className="audit-detail__current">
+              <span className="audit-detail__muted">Current:</span>{job.current_lang && <LangChip lang={job.current_lang} />}<UrlText url={job.current_url} className="audit-detail__current-url" />{!job.current_url && <span className="audit-detail__muted">starting…</span>}
             </p>
           )}
         </CardBody>
       </Card>
 
-      <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-5">
+      <div className="audit-detail__stats">
         <StatCard label="Pages discovered" value={job.discovered} tone="blue" />
         <StatCard label="Pages crawled" value={job.crawled} tone="green" />
         <StatCard label="Pending" value={job.pending} tone="amber" />
@@ -83,13 +83,13 @@ export default function AuditDetail({ params }: { params: Promise<{ id: string }
       </div>
 
       {job.status === "completed" && job.mode === "discover" && job.summary && (
-        <Card className="mt-6"><CardHeader title="Discovery result" description="URLs found from sitemaps (and seeds), by language" /><CardBody className="text-sm text-slate-700">{job.discovered} URLs discovered. Open <Link className="text-indigo-600 hover:underline" href={`/websites/${job.website_id}`}>website details</Link> to see them.</CardBody></Card>
+        <Card className="audit-detail__section"><CardHeader title="Discovery result" description="URLs found from sitemaps (and seeds), by language" /><CardBody className="audit-detail__note">{job.discovered} URLs discovered. Open <Link className="audit-detail__link" href={`/websites/${job.website_id}`}>website details</Link> to see them.</CardBody></Card>
       )}
       {job.summary?.languages && job.mode !== "discover" && (
-        <Card className="mt-6">
+        <Card className="audit-detail__section">
           <CardHeader title="Result summary" description={`Overall completion ${job.summary.completion}% · ${job.summary.pagesMissingLanguage} pages missing a language · ${job.summary.structureIssues} structure differences`} />
           <DataTable rows={job.summary.languages.filter((l) => !l.isDefault)} rowKey={(l) => l.lang} columns={[
-            { key: "l", header: "Language", cell: (l) => <div className="flex items-center gap-2"><LangChip lang={l.lang} />{l.name}</div> },
+            { key: "l", header: "Language", cell: (l) => <div className="audit-detail__language"><LangChip lang={l.lang} />{l.name}</div> },
             { key: "p", header: "Pages available", cell: (l) => `${l.available} / ${l.pages}` },
             { key: "t", header: "Translated", cell: (l) => l.translated },
             { key: "pt", header: "Partial", cell: (l) => l.partial },
@@ -101,13 +101,13 @@ export default function AuditDetail({ params }: { params: Promise<{ id: string }
         </Card>
       )}
 
-      <Card className="mt-6">
+      <Card className="audit-detail__section">
         <CardHeader title="Crawl errors & warnings" description="HTTP errors, robots.txt blocks, broken images, language mismatches, sitemap problems" />
-        {!errs ? <CardBody><Skeleton className="h-4 w-1/2" /></CardBody> : errs.length === 0 ? <EmptyState title="No errors" description="Nothing went wrong during this audit." /> : (
+        {!errs ? <CardBody><Skeleton className="audit-detail__errors-skeleton" /></CardBody> : errs.length === 0 ? <EmptyState title="No errors" description="Nothing went wrong during this audit." /> : (
           <DataTable rows={errs} rowKey={(e) => e.id} columns={[
             { key: "s", header: "Stage", cell: (e) => <Badge tone={e.stage === "image" || e.stage === "lang-mismatch" ? "amber" : "red"}>{e.stage}</Badge> },
             { key: "u", header: "URL", cell: (e) => <UrlText url={e.url} /> },
-            { key: "m", header: "Message", cell: (e) => <span className="text-xs">{e.message}</span> },
+            { key: "m", header: "Message", cell: (e) => <span className="audit-detail__error-message">{e.message}</span> },
           ]} />
         )}
       </Card>

@@ -33,18 +33,18 @@ export default function Dashboard() {
     <>
       <PageHeader title="Dashboard" description="Translation health across your websites, computed from the most recent completed audit of each site."
         actions={<>
-          <Select value={site} onChange={(e) => setSite(e.target.value)} className="w-48" aria-label="Filter by website">
+          <Select value={site} onChange={(e) => setSite(e.target.value)} className="dashboard__site-filter" aria-label="Filter by website">
             <option value="">All websites</option>
             {websites.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
           </Select>
-          <Link href="/audits/new"><Button><Play className="h-4 w-4" />New audit</Button></Link>
+          <Link href="/audits/new"><Button><Play className="icon" />New audit</Button></Link>
         </>} />
 
       {isLoading ? (
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">{Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-24 rounded-xl" />)}</div>
+        <div className="dashboard__stats">{Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="dashboard__stat-skeleton" />)}</div>
       ) : !data ? null : (
         <>
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="dashboard__stats">
             <StatCard label="Websites" value={fmtNum(data.totals.websites)} icon={Globe} sub={`${data.totals.audits} audits run`} />
             <StatCard label="Pages discovered" value={fmtNum(data.totals.pagesDiscovered)} icon={FileSearch} tone="blue" />
             <StatCard label="Pages audited" value={fmtNum(data.totals.pagesAudited)} icon={FileText} tone="green" sub="crawled successfully" />
@@ -56,29 +56,29 @@ export default function Dashboard() {
           </div>
 
           {!hasAudit ? (
-            <Card className="mt-6"><EmptyState icon={CalendarClock} title="No completed audit yet" description="Add a website and run an audit. Every figure on this dashboard is calculated from real crawl and analysis data — nothing is pre-filled." action={<Link href="/audits/new"><Button>Start an audit</Button></Link>} /></Card>
+            <Card className="dashboard__section"><EmptyState icon={CalendarClock} title="No completed audit yet" description="Add a website and run an audit. Every figure on this dashboard is calculated from real crawl and analysis data — nothing is pre-filled." action={<Link href="/audits/new"><Button>Start an audit</Button></Link>} /></Card>
           ) : (
             <>
-              <Card className="mt-6">
+              <Card className="dashboard__section">
                 <CardHeader title="Language-wise statistics" description="Pages = logical pages in the reference language. Completion = share of applicable blocks that are fully translated." />
                 <DataTable<LangStat> rows={data.languages} rowKey={(r) => r.lang}
                   columns={[
-                    { key: "lang", header: "Language", cell: (r) => <div className="flex items-center gap-2"><LangChip lang={r.lang} /><span className="font-medium text-slate-900">{r.name}</span>{r.isDefault && <Badge tone="indigo">reference</Badge>}</div> },
-                    { key: "pages", header: "Pages", cell: (r) => <span className="tabular-nums">{fmtNum(r.pages)}</span> },
-                    { key: "tr", header: "Translated", cell: (r) => <span className="tabular-nums text-emerald-700">{fmtNum(r.available)}</span> },
-                    { key: "ms", header: "Missing", cell: (r) => <span className={`tabular-nums ${r.missingPages ? "font-medium text-pink-700" : ""}`}>{fmtNum(r.missingPages)}</span> },
-                    { key: "bl", header: "Blocks", cell: (r) => <span className="tabular-nums">{fmtNum(r.blocks)}</span> },
-                    { key: "issues", header: "Issue blocks", cell: (r) => r.isDefault ? "—" : <span className="tabular-nums">{r.partial + r.notTranslated + r.missingBlocks}</span> },
-                    { key: "c", header: "Completion", className: "min-w-44", cell: (r) => (
-                      <div className="flex items-center gap-3"><Progress value={r.completion} className="w-24" tone={r.completion >= 90 ? "bg-emerald-500" : r.completion >= 60 ? "bg-amber-500" : "bg-red-500"} /><span className="w-12 font-medium tabular-nums text-slate-900">{r.completion}%</span></div>) },
+                    { key: "lang", header: "Language", cell: (r) => <div className="dashboard__language"><LangChip lang={r.lang} /><span className="dashboard__language-name">{r.name}</span>{r.isDefault && <Badge tone="indigo">reference</Badge>}</div> },
+                    { key: "pages", header: "Pages", cell: (r) => <span className="dashboard__number">{fmtNum(r.pages)}</span> },
+                    { key: "tr", header: "Translated", cell: (r) => <span className="dashboard__number--positive">{fmtNum(r.available)}</span> },
+                    { key: "ms", header: "Missing", cell: (r) => <span className={`dashboard__number ${r.missingPages ? "dashboard__number--alert" : ""}`}>{fmtNum(r.missingPages)}</span> },
+                    { key: "bl", header: "Blocks", cell: (r) => <span className="dashboard__number">{fmtNum(r.blocks)}</span> },
+                    { key: "issues", header: "Issue blocks", cell: (r) => r.isDefault ? "—" : <span className="dashboard__number">{r.partial + r.notTranslated + r.missingBlocks}</span> },
+                    { key: "c", header: "Completion", className: "dashboard__col--completion", cell: (r) => (
+                      <div className="dashboard__completion"><Progress value={r.completion} className="dashboard__completion-bar" tone={r.completion >= 90 ? "progress__bar--green" : r.completion >= 60 ? "progress__bar--amber" : "progress__bar--red"} /><span className="dashboard__completion-value">{r.completion}%</span></div>) },
                   ]} />
-                <p className="border-t border-border px-5 py-2.5 text-xs text-slate-500">“Translated” = pages that exist in that language (page coverage). Block completion is shown in the last column.</p>
+                <p className="dashboard__table-note">“Translated” = pages that exist in that language (page coverage). Block completion is shown in the last column.</p>
               </Card>
 
-              <div className="mt-6 grid gap-6 lg:grid-cols-5">
-                <Card className="lg:col-span-3">
+              <div className="dashboard__charts">
+                <Card className="dashboard__chart-card--wide">
                   <CardHeader title="Block status by language" description="Every analysed block, by translation status" />
-                  <CardBody className="h-72">
+                  <CardBody className="dashboard__chart-body">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={chart} layout="vertical" margin={{ left: 8, right: 16 }}>
                         <CartesianGrid horizontal={false} stroke="#eef0f5" />
@@ -91,9 +91,9 @@ export default function Dashboard() {
                     </ResponsiveContainer>
                   </CardBody>
                 </Card>
-                <Card className="lg:col-span-2">
+                <Card className="dashboard__chart-card--narrow">
                   <CardHeader title="Completion over time" description="One point per completed audit" />
-                  <CardBody className="h-72">
+                  <CardBody className="dashboard__chart-body">
                     {data.history.length < 2 ? <EmptyState title="Run another audit" description="Trends appear once a website has at least two completed audits." /> : (
                       <ResponsiveContainer width="100%" height="100%">
                         <LineChart data={data.history.map((h) => ({ ...h, label: `#${h.id}` }))} margin={{ left: -16, right: 8 }}>
@@ -109,16 +109,16 @@ export default function Dashboard() {
                 </Card>
               </div>
 
-              <div className="mt-6 grid gap-6 lg:grid-cols-2">
+              <div className="dashboard__lists">
                 <Card>
-                  <CardHeader title="Critical issues" description="Pages with the most translation problems" action={<Link href="/block-analysis" className="text-xs font-medium text-indigo-600 hover:underline">All issues →</Link>} />
+                  <CardHeader title="Critical issues" description="Pages with the most translation problems" action={<Link href="/block-analysis" className="dashboard__card-link">All issues →</Link>} />
                   {data.critical.length === 0 ? <EmptyState title="No issues found" description="Great — nothing is flagged in the latest audits." /> : (
-                    <ul className="divide-y divide-border">
+                    <ul className="dashboard__list">
                       {data.critical.map((c) => (
                         <li key={`${c.ref_url}${c.lang}`}>
-                          <Link href={`/compare?websiteId=${c.website_id}&refUrl=${encodeURIComponent(c.ref_url)}`} className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-slate-50">
-                            <div className="min-w-0"><UrlText plain url={c.ref_url} className="block truncate" /><p className="mt-0.5 text-xs text-slate-500">{c.website}</p></div>
-                            <div className="flex shrink-0 items-center gap-1.5"><LangChip lang={c.lang} />{c.nt > 0 && <Badge tone="red">{c.nt} not tr.</Badge>}{c.pt > 0 && <Badge tone="amber">{c.pt} partial</Badge>}{c.ms > 0 && <Badge tone="pink">{c.ms} missing</Badge>}</div>
+                          <Link href={`/compare?websiteId=${c.website_id}&refUrl=${encodeURIComponent(c.ref_url)}`} className="dashboard__issue">
+                            <div className="dashboard__item-text"><UrlText plain url={c.ref_url} className="dashboard__issue-url" /><p className="dashboard__item-meta">{c.website}</p></div>
+                            <div className="dashboard__issue-badges"><LangChip lang={c.lang} />{c.nt > 0 && <Badge tone="red">{c.nt} not tr.</Badge>}{c.pt > 0 && <Badge tone="amber">{c.pt} partial</Badge>}{c.ms > 0 && <Badge tone="pink">{c.ms} missing</Badge>}</div>
                           </Link>
                         </li>
                       ))}
@@ -126,12 +126,12 @@ export default function Dashboard() {
                   )}
                 </Card>
                 <Card>
-                  <CardHeader title="Recent audits" action={<Link href="/audits" className="text-xs font-medium text-indigo-600 hover:underline">History →</Link>} />
-                  <ul className="divide-y divide-border">
+                  <CardHeader title="Recent audits" action={<Link href="/audits" className="dashboard__card-link">History →</Link>} />
+                  <ul className="dashboard__list">
                     {data.recent.map((j) => (
                       <li key={j.id}>
-                        <Link href={`/audits/${j.id}`} className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-slate-50">
-                          <div><p className="text-sm font-medium text-slate-900">#{j.id} · {j.website}</p><p className="text-xs text-slate-500">{fmtDate(j.finished_at || j.created_at)} · {j.mode} · {j.crawled} pages crawled{j.failed ? `, ${j.failed} failed` : ""}</p></div>
+                        <Link href={`/audits/${j.id}`} className="dashboard__audit">
+                          <div className="dashboard__item-text"><p className="dashboard__item-title">#{j.id} · {j.website}</p><p className="dashboard__audit-meta">{fmtDate(j.finished_at || j.created_at)} · {j.mode} · {j.crawled} pages crawled{j.failed ? `, ${j.failed} failed` : ""}</p></div>
                           <Badge tone={statusTone(j.status) as "green"}>{j.status}</Badge>
                         </Link>
                       </li>
@@ -140,7 +140,7 @@ export default function Dashboard() {
                 </Card>
               </div>
               {(data.structureIssues > 0 || data.brokenImages > 0) && (
-                <p className="mt-4 text-xs text-slate-500">Also flagged: {data.structureIssues} blocks with structure differences · {data.brokenImages} broken image URLs. <StatusBadge status="Needs Review" /> items need manual confirmation.</p>
+                <p className="dashboard__footnote">Also flagged: {data.structureIssues} blocks with structure differences · {data.brokenImages} broken image URLs. <StatusBadge status="Needs Review" /> items need manual confirmation.</p>
               )}
             </>
           )}

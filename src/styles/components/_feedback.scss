@@ -1,0 +1,92 @@
+@use "../abstracts" as *;
+
+.error-note {
+  border-radius: $radius-lg;
+  border-color: $red-200;
+  background-color: $red-50;
+  font-size: $text-sm;
+  line-height: $leading-sm;
+  color: $red-700;
+  padding: 0.5rem 0.75rem;
+  border-width: 1px;
+}
+
+.toast-stack {
+  pointer-events: none;
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 100;
+  display: flex;
+  width: 360px;
+  max-width: calc(100vw - 2rem);
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.toast {
+  pointer-events: auto;
+  border-radius: $radius-lg;
+  background-color: $white;
+  padding: 0.75rem;
+  border-width: 1px;
+  box-shadow: var(--shadow-pop);
+
+  &--error {
+    border-color: $red-200;
+  }
+
+  &--success {
+    border-color: $emerald-200;
+  }
+
+  &--info {
+    border-color: $border;
+  }
+
+  &__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+  }
+
+  &__dot {
+    height: 0.5rem;
+    width: 0.5rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    margin-top: 0.25rem;
+
+    &--error {
+      background-color: $red-500;
+    }
+
+    &--success {
+      background-color: $emerald-500;
+    }
+
+    &--info {
+      background-color: $indigo-500;
+    }
+  }
+
+  &__content {
+    min-width: 0;
+    flex: 1;
+  }
+
+  &__title {
+    font-size: $text-sm;
+    line-height: $leading-sm;
+    font-weight: 500;
+    color: $slate-900;
+  }
+
+  &__description {
+    overflow-wrap: break-word;
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    color: $slate-600;
+    margin-top: 0.125rem;
+  }
+}

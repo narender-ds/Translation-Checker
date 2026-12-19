@@ -20,12 +20,12 @@ export default function VisualPage() {
   return (
     <>
       <PageHeader title="Visual Comparison" description="Side-by-side screenshots of the same block in each language, with layout differences (columns, image position, button alignment, blank sections, overflow). Differences in text length or line count are never flagged."
-        actions={<><Select value={status} onChange={(e) => setStatus(e.target.value)} className="w-44" aria-label="Result"><option value="issue">With differences</option><option value="">All compared blocks</option><option value="ok">No differences</option></Select>
-          <Select value={lang} onChange={(e) => setLang(e.target.value)} className="w-40" aria-label="Language"><option value="">All languages</option>{current?.languages.filter((l) => !l.is_default).map((l) => <option key={l.code} value={l.code}>{l.name}</option>)}</Select></>} />
-      {isLoading ? <Skeleton className="h-64 w-full rounded-xl" /> : groups.length === 0 ? (
-        <Card><EmptyState icon={Camera} title="No visual comparisons" description={<>Enable “Visual comparison” when <Link href="/audits/new" className="text-indigo-600 hover:underline">starting an audit</Link>, or capture screenshots for a single page from any result in Block Analysis (requires <code>npx playwright install chromium</code>).</>} /></Card>
+        actions={<><Select value={status} onChange={(e) => setStatus(e.target.value)} className="visual-page__result-filter" aria-label="Result"><option value="issue">With differences</option><option value="">All compared blocks</option><option value="ok">No differences</option></Select>
+          <Select value={lang} onChange={(e) => setLang(e.target.value)} className="visual-page__language-filter" aria-label="Language"><option value="">All languages</option>{current?.languages.filter((l) => !l.is_default).map((l) => <option key={l.code} value={l.code}>{l.name}</option>)}</Select></>} />
+      {isLoading ? <Skeleton className="visual-page__skeleton" /> : groups.length === 0 ? (
+        <Card><EmptyState icon={Camera} title="No visual comparisons" description={<>Enable “Visual comparison” when <Link href="/audits/new" className="visual-page__link">starting an audit</Link>, or capture screenshots for a single page from any result in Block Analysis (requires <code>npx playwright install chromium</code>).</>} /></Card>
       ) : (
-        <div className="space-y-4">{groups.map(([k, items]) => <div key={k}><p className="mb-1.5 break-all font-mono text-xs text-slate-500">{items[0].ref_url}</p><VisualGroup name={items[0].block_name} items={items.sort((a, b) => a.lang.localeCompare(b.lang))} defaultLang={current?.default_lang ?? "en"} /></div>)}</div>
+        <div className="visual-page__groups">{groups.map(([k, items]) => <div key={k}><p className="visual-page__url">{items[0].ref_url}</p><VisualGroup name={items[0].block_name} items={items.sort((a, b) => a.lang.localeCompare(b.lang))} defaultLang={current?.default_lang ?? "en"} /></div>)}</div>
       )}
     </>
   );

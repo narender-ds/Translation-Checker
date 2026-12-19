@@ -1,0 +1,25 @@
+@use "../abstracts" as *;
+
+.url-text {
+  word-break: break-all;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  line-height: $leading-xs;
+  color: $slate-700;
+
+  &--empty {
+    color: $slate-400;
+  }
+
+  &--link {
+    word-break: break-all;
+    font-family: $font-mono;
+    font-size: $text-xs;
+    line-height: $leading-xs;
+    color: $slate-700;
+    &:hover {
+      color: $indigo-600;
+      text-decoration-line: underline;
+    }
+  }
+}

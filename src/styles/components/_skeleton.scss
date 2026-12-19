@@ -1,0 +1,25 @@
+@use "../abstracts" as *;
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #e8ebf2;
+  border-radius: 6px;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after { animation: none; }
+  }
+
+  &--line {
+    height: 1rem;
+  }
+}
