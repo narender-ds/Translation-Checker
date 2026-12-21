@@ -5,24 +5,38 @@ Crawls real websites, maps every page to its translated counterpart (hreflang / 
 Stack: Next.js 16 (App Router) · React 19 · TypeScript · Tailwind v4 · Recharts · Lucide · better-sqlite3 · Cheerio · fast-xml-parser · Playwright (optional) · ExcelJS · PDFKit. No Redis/Postgres needed: audits run as in-process background jobs, state lives in SQLite.
 
 ## Prerequisites
-- Node.js 20+ (developed on 24), npm
-- Optional, for JS-rendered pages and screenshots: a Chromium-family browser – `npx playwright install chromium`, **or** an installed Google Chrome / Microsoft Edge (auto-detected), **or** `BROWSER_EXECUTABLE_PATH`.
+- Node.js 22+ (developed on 24), npm. `better-sqlite3` requires Node 22 or newer.
+- Docker, only if you run the Compose setup below.
+- For JS-rendered pages and screenshots: Playwright Chromium (`npm run browsers`), **or** an installed Google Chrome / Microsoft Edge (auto-detected), **or** `BROWSER_EXECUTABLE_PATH`. The Docker image already includes Chromium.
 
 ## Install & run
 ```bash
-npm install
+npm ci
 cp .env.example .env.local      # optional
-npm run dev                      # http://localhost:3000
+npm run browsers                # Chromium for rendering and screenshots
+npm run dev                     # http://localhost:3000
 # production: npm run build && npm start
 ```
+`.npmrc` sets `ignore-scripts=true`. `better-sqlite3` ships a prebuilt binary, and npm would otherwise try to compile it with node-gyp. No Visual Studio C++ tools are required.
+
 The database (`data/audit.db`) and its schema are created automatically on first request. Delete the file to reset.
+
+## Docker
+```bash
+cp .env.example .env            # optional; Compose reads this file for API keys
+docker compose up --build       # http://localhost:3000
+```
+The image is Node 24 with production dependencies and Playwright Chromium. Compose publishes port 3000, stores the database in `./data` on the host (`/app/data/audit.db` in the container), and gives Chromium extra shared memory. `PLAYWRIGHT_CHROMIUM_ARGS` is set in the container so Chromium can start without its sandbox. Leave that variable unset for a normal local run.
+
+Stop with `docker compose down`. The `./data` directory is kept. Delete `data/audit.db` to reset.
 
 ## Environment variables
 | Variable | Purpose |
 |---|---|
-| `DATABASE_PATH` | SQLite file (default `./data/audit.db`) |
+| `DATABASE_PATH` | SQLite file (default `./data/audit.db`; `/app/data/audit.db` in Docker) |
 | `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `OPENAI_BASE_URL` | Optional AI evaluation of uncertain items (any OpenAI-compatible endpoint works). Keys are read only from the environment. |
 | `BROWSER_EXECUTABLE_PATH` | Browser binary for rendering/screenshots |
+| `PLAYWRIGHT_CHROMIUM_ARGS` | Extra Chromium launch flags, comma-separated. Docker sets `--no-sandbox,--disable-dev-shm-usage`. |
 
 ## Using it
 1. **Add a website** (Websites → Add). *Samuel* is pre-configured as the example (`www.samuel.com`, `/`, `/fr/`, `/es/`). Set base URL, optional sitemap, languages with URL prefixes (the reference language's prefix is a catch-all, longer prefixes win), depth, max pages (per language), concurrency, delay, include/exclude patterns (globs or `regex:…`), brand terms, and CMS block-id attributes.

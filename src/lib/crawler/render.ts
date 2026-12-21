@@ -20,6 +20,14 @@ async function loadPw(): Promise<PW | null> {
 
 let launchOpts: { channel?: string; executablePath?: string } | null | undefined;
 
+function chromiumArgs(): string[] | undefined {
+  const args = (process.env.PLAYWRIGHT_CHROMIUM_ARGS || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return args.length ? args : undefined;
+}
+
 /** Try, in order: BROWSER_EXECUTABLE_PATH, Playwright's bundled Chromium, installed Google Chrome, installed Microsoft Edge. */
 async function launchAny(): Promise<Browser> {
   const p = (await loadPw())!;
@@ -27,10 +35,11 @@ async function launchAny(): Promise<Browser> {
   if (process.env.BROWSER_EXECUTABLE_PATH) candidates.push({ executablePath: process.env.BROWSER_EXECUTABLE_PATH });
   if (launchOpts) candidates.unshift(launchOpts);
   candidates.push({}, { channel: "chrome" }, { channel: "msedge" });
+  const args = chromiumArgs();
   let last: unknown;
   for (const c of candidates) {
     try {
-      const br = await p.chromium.launch({ headless: true, ...c });
+      const br = await p.chromium.launch({ headless: true, ...(args ? { args } : {}), ...c });
       launchOpts = c;
       return br;
     } catch (e) {
